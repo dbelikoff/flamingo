@@ -1,0 +1,64 @@
+/* Акции (/sales): заголовок страницы, акция (видео и цены, .rz из base.css), модели по акции с размерами,
+   «Посмотрите вживую» и разделы каталога (.oc, в base.css). Акции берутся из src/data/sales.json. */
+.sl-h { margin-top: 24px; }
+.sl { margin-top: clamp(28px, 3vw, 44px); }
+.sl .rz-ph video { object-position: 50% 40%; }
+
+/* Цены акции строками: цена слева, за что справа */
+.sl-prices { list-style: none; margin: 28px 0 0; padding: 0; display: grid; }
+.sl-prices li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.sl-prices li:last-child { border-bottom: 1px solid var(--line); }
+.sl-prices b { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.8vw, 42px); line-height: 1; color: var(--title); }
+.sl-prices span { max-width: 24ch; font-size: 15px; line-height: 1.4; color: var(--muted); text-align: right; text-wrap: balance; }
+
+/* Модели по акции и подушка */
+.sm-grid { list-style: none; margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sm { display: flex; flex-direction: column; padding: 10px 10px 24px; border-radius: var(--r-card); background: var(--card); }
+.sm-b { padding: 0 10px; }
+.sm h3 { margin: 20px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.2vw, 32px); line-height: 1.1; color: var(--title); }
+.sm h3 a { transition: opacity .2s ease; }
+.sm h3 a:hover { opacity: .65; }
+.sm-k { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
+.sm .sizes { margin-top: 22px; }
+.sm .sizes li { min-width: 0; padding: 10px 14px; }
+/* подушка: вместо фото крупная цена на сливовой плашке */
+.sm-tag { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: clamp(18px, 1.8vw, 26px); background: var(--plum); color: #FBEFF4; }
+.sm-tag .icn { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: auto; border-radius: 8px; background: rgba(255, 255, 255, .1); color: var(--gold-hi); }
+.sm-tag .icn .i { width: 20px; height: 20px; }
+.sm-tag b { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 4.4vw, 66px); line-height: 1; letter-spacing: -.01em; }
+.sm-tag small { margin-top: 10px; font-size: 14px; color: rgba(251, 239, 244, .74); }
+.sm-t { margin: 22px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.sl-note { margin: 22px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.sl-note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(var(--ink), .3); }
+.sl-empty { margin: 28px 0 0; padding: 28px; border-radius: var(--r-card); background: var(--card); font-size: 16px; line-height: 1.55; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.sl-empty p { margin: 0; max-width: 52ch; text-wrap: pretty; }
+
+@media (max-width: 1023px) {
+  .sm { padding: 8px 8px 20px; }
+  .sm-b { padding: 0 8px; }
+}
+@media (max-width: 767px) {
+  .sl-h { margin-top: 20px; }
+  .sl { margin-top: 20px; }
+  .sl-prices { margin-top: 22px; }
+  .sl-prices li { padding: 14px 0; }
+  .sl-prices b { font-size: 28px; }
+  .sl-prices span { font-size: 14px; }
+  .sm-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 24px; }
+  .sm .mc-ph { aspect-ratio: 16 / 10; }
+  .sm h3 { margin-top: 16px; font-size: 26px; }
+  .sm .sizes { margin-top: 18px; }
+  .sm .sizes li { flex: 0 1 auto; padding: 10px 14px; }
+  .sm-tag b { font-size: 48px; }
+  .sm-t { margin-top: 18px; font-size: 14.5px; }
+}
+/* самые узкие телефоны: цена и подпись друг под другом */
+@media (max-width: 374px) {
+  .sl-prices li { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .sl-prices span { max-width: none; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .sm h3 a { transition: none; } }
+
+/* Заголовки секций на внутренних страницах мельче заголовка страницы, вторая строка подписью */
+.blk .ttl { font-size: clamp(28px, 2.6vw, 40px); }
+.blk .ttl .m { margin-top: 8px; font-family: var(--sans); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; letter-spacing: 0; color: var(--muted); }

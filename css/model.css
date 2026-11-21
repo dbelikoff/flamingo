@@ -1,0 +1,54 @@
+/* Страница модели: шаблон для всех диванов. Галерея, цена «от», размеры, характеристики,
+   «Посидите вживую» и другие модели раздела. */
+.model { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; margin-top: 20px; align-items: start; }
+.gal { min-width: 0; }
+.gal-main { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-card); overflow: hidden; background: #F3E3EA; }
+.gal-main img { width: 100%; height: 100%; object-fit: cover; }
+.gal-th { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.gal-th button { all: unset; cursor: pointer; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #F3E3EA; outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .2s ease, opacity .2s ease; opacity: .72; }
+.gal-th button:hover { opacity: 1; }
+.gal-th button[aria-pressed="true"] { opacity: 1; outline-color: var(--plum); }
+.gal-th button:focus-visible { outline-color: var(--gold); }
+.gal-th img { width: 100%; height: 100%; object-fit: cover; }
+
+.info { position: sticky; top: 76px; display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 36px); border-radius: var(--r-card); background: var(--card); }
+.kind { font-size: 14px; color: var(--muted); }
+.info h1 { margin: 10px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4vw, 62px); line-height: 1; letter-spacing: -.01em; color: var(--title); text-wrap: balance; }
+.price { margin-top: 22px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.price b { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 2.3vw, 34px); color: var(--title); }
+.lead { margin: 18px 0 0; max-width: 44ch; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.info .sizes { margin-top: 26px; }
+.info .sizes li { flex: 1; min-width: 52px; padding: 10px 6px; font-size: 21px; }
+.info .sizes-cap { font-size: 12.5px; }
+.specs { margin: 26px 0 0; display: grid; }
+.specs div { display: grid; grid-template-columns: 40% 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+.specs dt { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.specs dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+
+.model + .visit { margin-top: 10px; }
+
+.more { margin-top: clamp(80px, 8vw, 130px); }
+.more h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 2.8vw, 42px); line-height: 1.1; color: var(--title); text-wrap: balance; }
+.more-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.more-grid { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.more-grid .mc-k { font-size: 13px; }
+
+@media (max-width: 1023px) {
+  /* minmax(0, 1fr), а не 1fr: иначе лента миниатюр и длинное название растягивают колонку шире экрана */
+  .model { grid-template-columns: minmax(0, 1fr); }
+  .info { position: static; }
+  /* «Другие модели» на планшете и телефоне лентой: в сетку 3 + 2 оставалась дыра справа */
+  .more-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 28px calc(-1 * var(--gut)) 0; padding: 0 var(--gut); scrollbar-width: none; scroll-padding-inline: var(--gut); }
+  .more-grid::-webkit-scrollbar { display: none; }
+  .more-grid li { flex: 0 0 38%; scroll-snap-align: start; }
+}
+@media (max-width: 767px) {
+  .gal-th { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .gal-th button { flex: 0 0 22%; }
+  .info { padding: 18px 16px; }
+  .specs div { grid-template-columns: 1fr; gap: 3px; }
+  .info h1 { font-size: clamp(28px, 8.6vw, 40px); }
+  .more-grid { gap: 8px; }
+  .more-grid li { flex: 0 0 62%; }
+}
+@media (prefers-reduced-motion: reduce) { .gal-th button { transition: none; } }
