@@ -14,25 +14,8 @@
 .ad-foot p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .ad-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Путь от центрального входа: четыре шага слева, справа место под фото входа */
-.way { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: clamp(32px, 3.4vw, 52px); }
-.way-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: st; }
-.way-steps li { counter-increment: st; display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-content: center; padding: 24px 26px; border-radius: var(--r-card); background: var(--card); }
-.way-steps li::before { content: counter(st, decimal-leading-zero); grid-row: span 2; font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--rose); font-variant-numeric: lining-nums tabular-nums; }
-.way-steps b { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.1; color: var(--title); }
-.way-steps span { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
-
-/* Заглушка, пока нет фото входа и вывески */
-.way-ph { position: relative; margin: 0; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 32px; border-radius: var(--r-card); background: linear-gradient(160deg, #F6E6EE, #ECDDEF); text-align: center; }
-.way-ph::after { content: ""; position: absolute; inset: 12px; border: 1px dashed rgba(var(--ink), .2); border-radius: 6px; pointer-events: none; }
-.way-ph .mark { width: 52px; height: 62px; background: var(--rose); opacity: .75; -webkit-mask: url(../img/mark.png) center/contain no-repeat; mask: url(../img/mark.png) center/contain no-repeat; }
-.way-ph b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.15; color: var(--title); }
-.way-ph span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-
 @media (max-width: 1023px) {
   .ad .rz-info { order: -1; }
-  .way { grid-template-columns: 1fr; }
-  .way-ph { min-height: 0; aspect-ratio: 16 / 10; }
 }
 @media (max-width: 767px) {
   .ad-map { aspect-ratio: 1 / 1; }
@@ -43,14 +26,6 @@
   .ad-btns .btn { flex: 1 1 0; }
   .ad-btns .btn:first-child { flex-basis: 100%; }
   .ad-btns .btn > span { flex: 1; justify-content: center; }
-  .way { gap: 8px; margin-top: 24px; }
-  .way-steps { gap: 8px; }
-  .way-steps li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 18px 16px; }
-  .way-steps li::before { font-size: 28px; }
-  .way-steps b { font-size: min(22px, 6.2vw); }
-  .way-steps span { font-size: 14.5px; }
-  .way-ph { aspect-ratio: 4 / 3; gap: 16px; padding: 24px; }
-  .way-ph .mark { width: 42px; height: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .ad-dl a { transition: none; } }
 
@@ -58,7 +33,21 @@
 .ttl { font-size: clamp(28px, 2.6vw, 40px); }
 .ttl .m { margin-top: 8px; font-family: var(--sans); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.4; letter-spacing: 0; color: var(--muted); }
 
-/* Фото входа вместо заглушки */
-.way-ph.has-img { padding: 0; overflow: hidden; background: var(--card); }
-.way-ph.has-img::after { content: none; }
-.way-ph.has-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* Путь до шоу-рума: кадры из видео Олеси */
+.way-list { list-style: none; margin: clamp(32px, 3.4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: st; }
+.way-list li { counter-increment: st; display: flex; flex-direction: column; padding: 8px 8px 22px; border-radius: var(--r-card); background: var(--card); }
+.way-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: #F3E3EA; }
+.way-tx { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; padding: 18px 10px 0; }
+.way-tx::before { content: counter(st, decimal-leading-zero); grid-row: span 2; font-family: var(--serif); font-size: 28px; line-height: 1; color: var(--rose); font-variant-numeric: lining-nums tabular-nums; }
+.way-tx b { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 1.5vw, 24px); line-height: 1.1; color: var(--title); }
+.way-tx span { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+@media (max-width: 1199px) {
+  .way-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(280px, 40%); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scroll-padding-inline: var(--gut); }
+  .way-list::-webkit-scrollbar { display: none; }
+  .way-list li { scroll-snap-align: start; }
+}
+@media (max-width: 767px) {
+  .way-list { gap: 8px; margin-top: 24px; grid-auto-columns: 82%; }
+  .way-tx { padding: 16px 8px 0; }
+  .way-tx::before { font-size: 24px; }
+}
